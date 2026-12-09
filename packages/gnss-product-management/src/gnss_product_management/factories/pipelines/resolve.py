@@ -394,6 +394,34 @@ class ResolvePipeline:
                 grouped.setdefault(key, []).append(candidate)
             candidates_by_member[dep.spec] = grouped
 
+        for dep in required:
+            groups = candidates_by_member[dep.spec]
+            if not groups:
+                logger.warning(
+                    "Bundle %s: no candidates for required member %s on %s "
+                    "(constraints=%s, centers searched=%s)",
+                    bundle.name,
+                    dep.spec,
+                    date.date(),
+                    dep.constraints or {},
+                    centers or "all",
+                )
+            else:
+                found_in = sorted(
+                    {
+                        f"{c.center or '?'}@{c.hostname or c.uri}"
+                        for group in groups.values()
+                        for c in group
+                    }
+                )
+                logger.debug(
+                    "Bundle %s: member %s candidates: families=%s; sources=%s",
+                    bundle.name,
+                    dep.spec,
+                    sorted(groups),
+                    found_in,
+                )
+
         family_keys = set().union(*(set(groups) for groups in candidates_by_member.values()))
         for key in sorted(family_keys, key=family_rank):
             present = [dep.spec for dep in members if key in candidates_by_member[dep.spec]]
@@ -435,13 +463,33 @@ class ResolvePipeline:
             if all(result.status != "missing" for result in results if result.required):
                 logger.info("Selected %s bundle family %s", bundle.name, key)
                 return results
+            failed = [
+                f"{result.spec} (tried: "
+                + ", ".join(
+                    f"{c.center or '?'}@{c.hostname or c.uri}"
+                    for c in candidates_by_member[result.spec].get(key, [])
+                )
+                + ")"
+                for result in results
+                if result.required and result.status == "missing"
+            ]
             logger.warning(
-                "Rejected %s bundle family %s after a required product failed",
+                "Rejected %s bundle family %s after required download(s) failed: %s",
                 bundle.name,
                 key,
+                "; ".join(failed),
             )
 
-        logger.warning("No complete downloadable family found for bundle %s", bundle.name)
+        logger.warning(
+            "No complete downloadable family found for bundle %s on %s "
+            "(%d viable of %d candidate families; centers searched=%s) — "
+            "dependent products may fall back to lower-quality solutions",
+            bundle.name,
+            date.date(),
+            len(viable),
+            len(family_keys),
+            centers or "all",
+        )
         return [
             ResolvedDependency(spec=dep.spec, required=dep.required, status="missing")
             for dep in members
