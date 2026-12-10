@@ -378,8 +378,8 @@ def test_current_day_is_clipped_to_common_product_coverage(tmp_path: Path, monke
 
     assert clipped != rinex
     text = clipped.read_text()
-    assert "09 55 00" in text
-    assert "10 00 00" not in text
+    assert f"> {ymd} 09 55 00" in text
+    assert f"> {ymd} 10 00 00" not in text
 
 
 @pytest.fixture
