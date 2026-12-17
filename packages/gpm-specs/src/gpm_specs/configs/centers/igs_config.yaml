@@ -26,9 +26,17 @@ products:
     description: IGS combined precise orbits
     parameters:
       - {name: AAA, value: IGS}
+      - {name: AAA, value: WUM}
+      - {name: AAA, value: COD}
+      - {name: AAA, value: EMR}
+      - {name: AAA, value: HUS}
+      - {name: AAA, value: JAX}
+      - {name: AAA, value: JGX}
+      - {name: AAA, value: WCC}
       - {name: TTT, value: FIN}
       - {name: TTT, value: RAP}
       - {name: PPP, value: OPS}
+      - {name: PPP, value: MGX}
       - {name: SMP, value: 05M}
       - {name: SMP, value: 15M}
     directory: {pattern: "pub/igs/products/{GPSWEEK}/"}
@@ -41,9 +49,17 @@ products:
     description: IGS combined precise clocks
     parameters:
       - {name: AAA, value: IGS}
+      - {name: AAA, value: WUM}
+      - {name: AAA, value: COD}
+      - {name: AAA, value: EMR}
+      - {name: AAA, value: HUS}
+      - {name: AAA, value: JAX}
+      - {name: AAA, value: JGX}
+      - {name: AAA, value: WCC}
       - {name: TTT, value: FIN}
       - {name: TTT, value: RAP}
       - {name: PPP, value: OPS}
+      - {name: PPP, value: MGX}
       - {name: SMP, value: 30S}
       - {name: SMP, value: 05M}
     directory: {pattern: "pub/igs/products/{GPSWEEK}/"}
@@ -56,9 +72,17 @@ products:
     description: IGS combined Earth rotation parameters
     parameters:
       - {name: AAA, value: IGS}
+      - {name: AAA, value: WUM}
+      - {name: AAA, value: COD}
+      - {name: AAA, value: EMR}
+      - {name: AAA, value: HUS}
+      - {name: AAA, value: JAX}
+      - {name: AAA, value: JGX}
+      - {name: AAA, value: WCC}
       - {name: TTT, value: FIN}
       - {name: TTT, value: RAP}
       - {name: PPP, value: OPS}
+      - {name: PPP, value: MGX}
     directory: {pattern: "pub/igs/products/{GPSWEEK}/"}
 
   # ── Biases ──────────────────────────────────────────────────────
@@ -69,9 +93,17 @@ products:
     description: IGS combined biases
     parameters:
       - {name: AAA, value: IGS}
+      - {name: AAA, value: WUM}
+      - {name: AAA, value: COD}
+      - {name: AAA, value: EMR}
+      - {name: AAA, value: HUS}
+      - {name: AAA, value: JAX}
+      - {name: AAA, value: JGX}
+      - {name: AAA, value: WCC}
       - {name: TTT, value: FIN}
       - {name: TTT, value: RAP}
       - {name: PPP, value: OPS}
+      - {name: PPP, value: MGX}
     directory: {pattern: "pub/igs/products/{GPSWEEK}/"}
 
   # ── Attitude (ORBEX) ───────────────────────────────────────────
